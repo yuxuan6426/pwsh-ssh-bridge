@@ -12,6 +12,12 @@ Windows OpenSSH. See [README](README.md) for the validation boundary and install
 
 中文完整入口：[使用指引](references/guide.zh-CN.md)。Reply in the user's language.
 
+## Local-only requests
+
+Use [the preview](references/operations.md#preview-a-script-locally) when the user only wants to check encoding or line endings.
+It does not need a target or SSH profile. Keep file content out of logs unless specifically needed. Read
+[the bilingual usage notes](references/operations.zh-CN.md) for the exact preview fields.
+
 ## Start from observed state
 
 1. Read the user's current goal, endpoint, target account and any supplied connection

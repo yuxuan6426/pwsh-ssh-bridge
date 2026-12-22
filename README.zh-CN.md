@@ -1,10 +1,43 @@
 # PowerShell SSH Bridge
 
-[English](README.md)
+[English](README.md) · [产品与用法](https://yuxuan6426.github.io/pwsh-ssh-bridge/) · [检索与复用](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/docs/agent.md) · [Agent](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/AGENTS.md)
 
-让本地运行的 agent 通过 PowerShell 和 OpenSSH 操作 Linux 的 Agent Skill。
-从环境未配置的状态开始，检查依赖、协助双端配置、核验服务器身份、排查网络路径，
-再执行命令、传输文件或建立本地端口转发。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="预览脚本，读懂执行结果 · UTF-8   /   CRLF → LF   /   41 B">
+</picture>
+
+## 让本地助手可靠地交接 Linux 任务
+
+在 Windows 保留你的开发助手，用 PowerShell 和 OpenSSH 把已授权的任务交给 Linux。先在本机看清脚本的换行与编码，再从结构化回执判断操作是否需要复核。
+
+**先在本机试一次**　[预览两行中文脚本](https://yuxuan6426.github.io/pwsh-ssh-bridge/#input)或[对读五种回执](https://yuxuan6426.github.io/pwsh-ssh-bridge/#outcomes)。以下离线示例使用 0.1.1 源码，不需要服务器、SSH 配置或密钥。原有 v0.1.0 Release 尚未包含预览工具。
+
+```powershell
+pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
+```
+
+命令只预览发送前的文本。对照输出里的中文标题和引号，再看[输入与回执说明](references/operations.zh-CN.md#本地预览脚本)。
+
+<details><summary>在源码工作区交给 Agent 复核</summary>
+
+> 使用 https://github.com/yuxuan6426/pwsh-ssh-bridge 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `python dev/reuse.py show preview`。只运行内置的离线预览。核对首行末尾、最后一行和中文，解释两个字节数为什么一样。附上命令、源文件和行号，标明未核实项。只用公开样例和隔离目录。保留现有配置，不读取凭据、不发起连接、不重放操作。
+
+本地检索仅需 Python 3.10+，无需联网。
+
+```sh
+python dev/reuse.py list
+python dev/reuse.py show preview
+pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
+```
+
+41 字节输入，41 字节输出，两个 LF。networkTested 和 executed 均为 false。 [查看源文件](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/scripts/Show-BridgeInput.ps1#L23)
+
+[agent.json](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/agent.json) · [llms.txt](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/llms.txt) · [llms-full.txt](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/llms-full.txt) · [任务与验证](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/docs/agent.md)
+
+</details>
+
+## 任务在哪里执行
 
 ```text
 本机 Codex 会话 → PowerShell 7 → OpenSSH → Linux sshd → 已获授权的命令

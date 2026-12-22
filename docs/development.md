@@ -135,3 +135,9 @@ direct the agent to clone this repository or download the matching workspace rel
 Confirm the source/version before running downloaded code. Other harnesses must verify
 their own shell, permissions and skill discovery; the reference tested environment is
 Codex on Windows with PowerShell and Windows OpenSSH.
+
+## Offline examples in the source workspace
+
+Use `pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText` to inspect the public example. Run `pwsh -NoProfile -File ./dev/Show-LocalExamples.ps1` to collect five local process records. Check `outcome`, `timedOut`, `outputTruncated` and `automaticRetry` before interpreting a result. Timings are observations from one run.
+
+Read [the reuse guide](agent.en.md) and run `python dev/reuse.py list` to locate a source line. Keep the four README figures in both packages. Keep development commands, agent lookup files, documentation and tests in the workspace package only. Public product pages live on `gh-pages`.

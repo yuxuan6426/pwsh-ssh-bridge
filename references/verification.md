@@ -2,6 +2,16 @@
 
 [简体中文](verification.zh-CN.md)
 
+## 0.1.1 source checks · 2026-12-22 UTC
+
+Windows PowerShell host tests ran in PowerShell 7.7.0 with Windows OpenSSH 9.5p2 in an isolated scratch directory. All 34 local checks passed. The [preview](operations.md#preview-a-script-locally) and the five process examples used no remote connection. The earlier Linux run below covers the original version only.
+
+- Confirmed the owner, protected access list and single full-control rule after creating a test key. The helper reads [owner and access sections](https://learn.microsoft.com/en-us/dotnet/api/system.security.accesscontrol.accesscontrolsections?view=net-9.0) and avoids changing audit policy.
+- Checked CRLF, isolated CR, final newlines, UTF-8 BOM, invalid encoding, NUL, quoted text, spaces and Unicode. A 1024-unit cap preserved a complete pair and omitted a split pair.
+- The local script `dev/Show-LocalExamples.ps1` in the workspace collects success, failure, exit 255, timeout and truncated output. There is no automatic replay. Check actual postconditions separately.
+
+## Original Linux record
+
 Validation date: **2026-10-27**. This is a single-environment test record, not a
 cross-platform certification. The agent executed these helpers from a local Codex
 session on Windows against the user's already-authorized Linux device.

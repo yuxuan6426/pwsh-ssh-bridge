@@ -47,6 +47,28 @@ function Get-BridgeSshArguments {
         '-o', 'ClearAllForwardings=yes', '-T', $Alias)
 }
 
+function Read-BridgeScriptText {
+    param([Parameter(Mandatory)][string]$Path)
+    $file = Get-BridgeFile $Path
+    # Decode strictly, removing only an optional UTF-8 byte order mark.
+    $raw = [IO.File]::ReadAllBytes($file)
+    $start = 0
+    if ($raw.Length -ge 3 -and $raw[0] -eq 0xef -and $raw[1] -eq 0xbb -and $raw[2] -eq 0xbf) {
+        $start = 3
+    }
+    return [Text.UTF8Encoding]::new($false, $true).GetString($raw, $start, $raw.Length-$start)
+}
+
+function ConvertTo-BridgeScriptText {
+    param([Parameter(Mandatory)][AllowEmptyString()][string]$Text)
+    if ($Text.Contains([char]0)) { throw 'Shell input contains a NUL character.' }
+    # Reject unpaired UTF-16 surrogates before encoding the script as UTF-8.
+    [void][Text.UTF8Encoding]::new($false, $true).GetByteCount($Text)
+    $value = $Text.Replace("`r`n", "`n").Replace("`r", "`n")
+    if (-not $value.EndsWith("`n")) { $value += "`n" }
+    return $value
+}
+
 function Initialize-BridgeRunner {
     if ('PwshSshBridge.ProcessRunner' -as [type]) { return }
     Add-Type -TypeDefinition @'
@@ -78,6 +100,10 @@ namespace PwshSshBridge {
                 int keep = Math.Min(count, Math.Max(0, cap - text.Length));
                 text.Append(buffer, 0, keep);
             }
+            // The capture budget is in UTF-16 code units. Never return the
+            // first half of a pair when the cap splits a supplementary character.
+            if (text.Length > 0 && char.IsHighSurrogate(text[text.Length - 1]))
+                text.Length--;
             result.Text = text.ToString();
             return result;
         }
@@ -145,4 +171,4 @@ function Write-BridgeFailure {
     [ordered]@{ schemaVersion=1; operation=$Operation; outcome='local_error'; message=$Message; automaticRetry=$false } | ConvertTo-Json -Compress
 }
 
-Export-ModuleMember -Function Resolve-BridgeTool, Get-BridgeFile, Assert-BridgeAlias, ConvertTo-BridgeConfigPath, Get-BridgeSshArguments, Invoke-BridgeProcess, ConvertTo-BridgeResult, Write-BridgeFailure
+Export-ModuleMember -Function Resolve-BridgeTool, Get-BridgeFile, Assert-BridgeAlias, ConvertTo-BridgeConfigPath, Get-BridgeSshArguments, Invoke-BridgeProcess, ConvertTo-BridgeResult, Read-BridgeScriptText, ConvertTo-BridgeScriptText, Write-BridgeFailure

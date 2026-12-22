@@ -1,10 +1,43 @@
 # PowerShell SSH Bridge
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Product tour](https://yuxuan6426.github.io/pwsh-ssh-bridge/?lang=en) · [Source lookup](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/docs/agent.en.md) · [Agent](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/AGENTS.md)
 
-An Agent Skill that lets a local coding agent operate a Linux machine through
-PowerShell and OpenSSH. It guides first-time setup, checks what is actually installed,
-verifies server identity, diagnoses network failures, and provides small executable helpers.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-en-dark.svg">
+  <img src="docs/reuse/cover-en-light.svg" width="100%" alt="Script preview and results · UTF-8   /   CRLF → LF   /   41 B">
+</picture>
+
+## Hand off Linux tasks from a local agent
+
+Keep the assistant on Windows. PowerShell and OpenSSH carry approved tasks to Linux. Preview the script’s encoding and line endings locally and read the structured result before deciding what to verify.
+
+**Try it locally**　[Preview two lines](https://yuxuan6426.github.io/pwsh-ssh-bridge/?lang=en#input) or [compare five results](https://yuxuan6426.github.io/pwsh-ssh-bridge/?lang=en#outcomes). These examples use the 0.1.1 source. No server, SSH profile or key is needed. The original v0.1.0 release predates the preview.
+
+```powershell
+pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
+```
+
+The example previews the exact text before transport. The Chinese title and quotation marks survive. Check the [script input and output rules](references/operations.md#preview-a-script-locally).
+
+<details><summary>Ask an agent in a source checkout</summary>
+
+> Use a checkout of https://github.com/yuxuan6426/pwsh-ssh-bridge. Read AGENTS.md, preserve local changes and run `python dev/reuse.py show preview` at the root. Run only the built-in preview. Inspect the first line ending, the last line and Chinese text. Explain the equal byte counts. Cite the command and source lines. Identify anything unverified. Use public samples and temporary folders. Preserve configuration. Leave credentials untouched and avoid any connection or replay.
+
+Local lookup requires Python 3.10+ and works offline.
+
+```sh
+python dev/reuse.py list
+python dev/reuse.py show preview
+pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
+```
+
+41 bytes in and out, two LF characters. Both networkTested and executed are false. [Inspect source](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/scripts/Show-BridgeInput.ps1#L23)
+
+[agent.json](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/agent.json) · [llms.txt](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/llms.txt) · [llms-full.txt](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/llms-full.txt) · [Tasks and checks](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/docs/agent.en.md)
+
+</details>
+
+## How the skill fits
 
 ```text
 Local Codex session → PowerShell 7 → OpenSSH → Linux sshd → authorized command

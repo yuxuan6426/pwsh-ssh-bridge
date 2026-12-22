@@ -1,0 +1,18 @@
+{
+  "repository": "yuxuan6426/pwsh-ssh-bridge",
+  "homepage": "https://yuxuan6426.github.io/pwsh-ssh-bridge/",
+  "description": "Codex-first PowerShell/OpenSSH agent skill with bilingual guides, tests, and a reproducible local development workspace.",
+  "topics": [
+    "agent-skills",
+    "codex",
+    "openssh",
+    "powershell",
+    "ssh",
+    "windows",
+    "powershell-core",
+    "linux",
+    "utf-8",
+    "command-line",
+    "developer-tools"
+  ]
+}

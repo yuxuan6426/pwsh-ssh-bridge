@@ -14,14 +14,12 @@ Import-Module (Join-Path $PSScriptRoot 'Bridge.Common.psm1') -Force
 $operation = if ($PSCmdlet.ParameterSetName -eq 'Probe') { 'probe' } else { 'exec' }
 try {
     $inputText = switch ($PSCmdlet.ParameterSetName) {
-        'File' { [IO.File]::ReadAllText((Get-BridgeFile $ScriptPath), [Text.UTF8Encoding]::new($false,$true)) }
+        'File' { Read-BridgeScriptText -Path $ScriptPath }
         'Command' { $Command }
         default { "set -eu`nprintf 'bridge_probe=ok\n'`nid`nhostname`nuname -sr`n" }
     }
-    if ($inputText.Contains([char]0)) { throw 'Remote shell input contains a NUL character.' }
-    # Only script text is normalized; file transfers remain byte-for-byte copies.
-    $inputText = $inputText.Replace("`r`n","`n")
-    if (-not $inputText.EndsWith("`n")) { $inputText += "`n" }
+    # Only script input is normalized. File transfers are unchanged.
+    $inputText = ConvertTo-BridgeScriptText -Text $inputText
     $argv = @(Get-BridgeSshArguments $ConfigFile $Alias) + @('sh','-s')
     $result = Invoke-BridgeProcess -Executable (Resolve-BridgeTool ssh) -Arguments $argv -InputText $inputText -TimeoutSeconds $TimeoutSeconds -MaxOutputChars $MaxOutputChars
     ConvertTo-BridgeResult $result $operation $Alias | ConvertTo-Json -Compress -Depth 5

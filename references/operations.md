@@ -5,6 +5,18 @@
 Use the loaded skill directory, a reviewed config and a verified alias. Examples below
 are PowerShell. Keep local work files outside the publishable source tree.
 
+## Preview a script locally
+
+Run the public sample from the root of a source checkout or a 0.1.1 skill folder.
+
+```powershell
+pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
+```
+
+For your own file, use `-ScriptPath` with its path and omit `-IncludeText` for counts only. Preview uses no SSH profile and does not execute the input. Files are decoded as strict UTF-8 with an optional leading UTF-8 BOM. A NUL or invalid encoding stops processing. CRLF and isolated CR become LF. The helper appends one final LF only when missing. A pre-existing blank line stays blank. This normalization applies to script input only.
+
+`inputBytes` counts UTF-8 bytes after BOM removal. `lineCount` counts LF in the result. `utf8Bytes` measures the final payload. In the example a CRLF becomes LF and a missing final LF is added, so both byte counts are 41. Preview cannot establish syntax, approval, access or a remote result.
+
 ## Commands and results
 
 For a simple read:
@@ -140,3 +152,7 @@ existing bastion, ask the provider for a mapping, or design an approved outbound
 tunnel/overlay with the network owner. Specify who owns the relay, which interface/port
 is exposed, both host identities, lifecycle and cleanup before configuring it. These
 topologies need their own tests; the bundled live test validates direct SSH and local `-L`.
+
+## Interpreting truncated output
+
+Each stream is drained independently. Counts and output caps use UTF-16 code units. A supplementary character such as an emoji takes two units. If a cap would split the pair, the prefix can end one unit early. Inspect `outputTruncated` even after a zero exit status.

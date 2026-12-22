@@ -1,0 +1,15 @@
+# pwsh-ssh-bridge
+
+> Keep the assistant on Windows. PowerShell and OpenSSH carry approved tasks to Linux. Preview the script’s encoding and line endings locally and read the structured result before deciding what to verify.
+
+- [Repository](https://github.com/yuxuan6426/pwsh-ssh-bridge)
+- [中英文任务指南](https://yuxuan6426.github.io/pwsh-ssh-bridge/)
+- [English guide](https://yuxuan6426.github.io/pwsh-ssh-bridge/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/pwsh-ssh-bridge/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/pwsh-ssh-bridge/agent.json)
+- [Extended context](https://yuxuan6426.github.io/pwsh-ssh-bridge/llms-full.txt)
+
+在 Windows 保留你的开发助手，用 PowerShell 和 OpenSSH 把已授权的任务交给 Linux。先在本机看清脚本的换行与编码，再从结构化回执判断操作是否需要复核。
+
+Python 3.10+ · python dev/reuse.py list · python dev/reuse.py show preview
+只用公开样例和隔离目录。保留现有配置，不读取凭据、不发起连接、不重放操作。 Use public samples and temporary folders. Preserve configuration. Leave credentials untouched and avoid any connection or replay.

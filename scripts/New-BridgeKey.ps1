@@ -25,12 +25,26 @@ try {
     }
     if ($IsWindows) {
         $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User
-        $acl = Get-Acl -LiteralPath $key
-        $acl.SetAccessRuleProtection($true,$false)
-        foreach ($rule in @($acl.Access)) { [void]$acl.RemoveAccessRuleSpecific($rule) }
-        $acl.SetOwner($sid)
+        # Set only the access rules and, if needed, ownership on the newly
+        # created file. Audit policies are outside the scope of this tool.
+        $file = [IO.FileInfo]::new($key)
+        $sections = [Security.AccessControl.AccessControlSections]'Access,Owner'
+        $acl = [IO.FileSystemAclExtensions]::GetAccessControl($file, $sections)
+        $acl.SetAccessRuleProtection($true, $false)
+        $sidType = [Security.Principal.SecurityIdentifier]
+        foreach ($rule in $acl.GetAccessRules($true, $false, $sidType)) {
+            $acl.RemoveAccessRuleSpecific($rule)
+        }
+        if (-not $acl.GetOwner($sidType).Equals($sid)) { $acl.SetOwner($sid) }
         $acl.AddAccessRule([Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','Allow'))
-        Set-Acl -LiteralPath $key -AclObject $acl
+        [IO.FileSystemAclExtensions]::SetAccessControl($file, $acl)
+        $actual = [IO.FileSystemAclExtensions]::GetAccessControl($file, $sections)
+        $rules = @($actual.GetAccessRules($true, $true, $sidType))
+        if (-not $actual.AreAccessRulesProtected -or -not $actual.GetOwner($sidType).Equals($sid) -or
+            $rules.Count -ne 1 -or -not $rules[0].IdentityReference.Equals($sid) -or
+            $rules[0].AccessControlType -ne 'Allow' -or $rules[0].FileSystemRights -ne 'FullControl') {
+            throw 'Could not verify the new private key permissions. Keep the file private and review its ACL before use.'
+        }
     } else {
         & chmod 600 $key
         if ($LASTEXITCODE -ne 0) { throw 'Could not restrict private-key permissions.' }

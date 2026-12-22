@@ -9,13 +9,20 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME_FILES = ('SKILL.md', 'README.md', 'README.zh-CN.md', 'LICENSE', 'VERSION')
 RUNTIME_DIRS = ('scripts', 'references', 'agents')
-WORKSPACE_FILES = ('AGENTS.md', '.gitignore', '.gitattributes')
+# Both README files ship with the skill. Include only their four static figures.
+COVERS = tuple(f'docs/reuse/cover-{language}-{theme}.svg'
+               for language in ('zh', 'en') for theme in ('light', 'dark'))
+WORKSPACE_FILES = ('AGENTS.md', '.gitignore', '.gitattributes', 'agent.json', 'llms.txt', 'llms-full.txt')
 WORKSPACE_DIRS = ('dev', 'docs', 'tests', '.github')
 SUFFIXES = {'.md', '.ps1', '.psm1', '.py', '.yaml', '.yml'}
 
 
 def inventory(root=ROOT, workspace=False):
-    names = list(RUNTIME_FILES) + (list(WORKSPACE_FILES) if workspace else [])
+    names = list(RUNTIME_FILES)
+    if workspace:
+        names.extend(WORKSPACE_FILES)
+    else:
+        names.extend(COVERS)
     for directory in RUNTIME_DIRS + (WORKSPACE_DIRS if workspace else ()):
         base = root / directory
         if not base.is_dir() or base.is_symlink():
@@ -24,16 +31,22 @@ def inventory(root=ROOT, workspace=False):
             if path.is_symlink():
                 raise ValueError('Symlink in source: ' + path.relative_to(root).as_posix())
             if path.is_file() and '__pycache__' not in path.parts:
-                if path.suffix not in SUFFIXES:
-                    raise ValueError('Unexpected source file: ' + path.relative_to(root).as_posix())
-                names.append(path.relative_to(root).as_posix())
+                name = path.relative_to(root).as_posix()
+                if path.suffix not in SUFFIXES and name not in COVERS and name != '.github/repository.json':
+                    raise ValueError('Unexpected source file: ' + name)
+                names.append(name)
+    missing = set(COVERS) - set(names)
+    if missing:
+        raise ValueError('Missing README artwork: ' + ', '.join(sorted(missing)))
     result = {}
     for name in sorted(names):
         path = root / name
-        if path.is_symlink() or not path.is_file():
+        if (path.is_symlink() or not path.is_file() or path.resolve() != root.resolve() / name):
             raise ValueError('Missing or symlink source file: ' + name)
         raw = path.read_bytes()
         text = raw.decode('utf-8')
+        if name.endswith('.json') and not isinstance(json.loads(text), dict):
+            raise ValueError('Expected JSON object in: ' + name)
         if re.search(r'-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----', text):
             raise ValueError('Private key content in: ' + name)
         # Git checkouts may have CRLF. Artifacts have normalized UTF-8/LF content.
@@ -50,6 +63,10 @@ def validate(files):
     if not re.fullmatch(r'\d+\.\d+\.\d+', files['VERSION'].decode().strip()):
         raise ValueError('VERSION must be X.Y.Z')
     for name, raw in files.items():
+        if name in ('README.md', 'README.zh-CN.md'):
+            for target in re.findall(r'(?:src|srcset)="([^"]+)"', raw.decode()):
+                if target.startswith('docs/reuse/') and target not in files:
+                    raise ValueError(f'Missing figure in {name}: {target}')
         if not name.endswith('.md'):
             continue
         for target in re.findall(r'\]\(([^)]+)\)', raw.decode()):

@@ -1,4 +1,14 @@
-# v0.1.0
+# 0.1.1 · Source build / 源码构建
+
+This version identifies builds from the updated source. The v0.1.0 GitHub Release keeps its original assets.
+
+- Preview script bytes locally with `scripts/Show-BridgeInput.ps1`. Both execution and preview use the same UTF-8 and line-ending rules.
+- Windows key setup verifies owner and access rules on the new private file. Bounded output keeps complete UTF-16 pairs at the truncation boundary.
+- The workspace adds five offline result examples and a bilingual agent index. The runtime contains the preview and README figures.
+
+当前源码生成 0.1.1 构建，v0.1.0 发布资产保持原版。新增离线脚本预览与五组本地回执。Windows 创建密钥后复核文件所有者与访问规则，截断文本时保留完整的字符对。开发包附离线检索，运行包保留预览工具和 README 配图。
+
+## v0.1.0
 
 PowerShell SSH Bridge includes a complete editable workspace and an installable Agent
 Skill. The first release targets Codex on Windows with PowerShell and OpenSSH.

@@ -119,3 +119,9 @@ gh release create vX.Y.Z --verify-tag --title 'vX.Y.Z' --notes-file docs/release
 Git 仓库是长期可编辑的工作区。已安装的技能可以指引 Agent 克隆本仓库，或下载对应版本的
 工作区包。执行下载代码前先确认来源和版本。其他 harness 需要自行验证终端、权限与技能发现
 方式；参考实测环境是 Windows 上的 Codex、PowerShell 和 Windows OpenSSH。
+
+## 源码工作区的离线样例
+
+用 `pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText` 检查公开输入。用 `pwsh -NoProfile -File ./dev/Show-LocalExamples.ps1` 采集五个本地进程案例。先核对 `outcome`、`timedOut`、`outputTruncated` 和 `automaticRetry` 再判断下一步。耗时只代表该次运行。
+
+查阅[复用指南](agent.md)，运行 `python dev/reuse.py list` 定位源码。四份 README 配图随两个包提供。开发命令、离线检索、开发手册和测试只进入工作区包。产品站由独立的 `gh-pages` 分支发布。

@@ -27,6 +27,29 @@ $echoed = Invoke-BridgeProcess $pwsh @('-NoProfile','-Command','[Console]::Out.W
 Assert ($echoed.Out.Text -ceq $literal -and $echoed.Err.Text -eq 'err' -and $echoed.ExitCode -eq 7) 'stdin/UTF-8/metacharacters/separate-stderr/exit-code'
 $large = Invoke-BridgeProcess $pwsh @('-NoProfile','-Command','[Console]::Out.Write("a" * 200000); [Console]::Error.Write("b" * 200000)') -MaxOutputChars 1024
 Assert ($large.Out.Text.Length -eq 1024 -and $large.Err.Text.Length -eq 1024 -and $large.Out.TotalChars -eq 200000 -and $large.Err.TotalChars -eq 200000) 'bounded-output-drains-both-streams'
+$edge = Invoke-BridgeProcess $pwsh @('-NoProfile','-Command','[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); [Console]::Out.Write(("a" * 1023) + [char]::ConvertFromUtf32(128512) + "z"); [Console]::Error.Write(("b" * 1022) + [char]::ConvertFromUtf32(128512))') -MaxOutputChars 1024
+$edgeJson = ConvertTo-BridgeResult $edge 'exec' 'local' | ConvertTo-Json -Depth 4 | ConvertFrom-Json
+Assert ($edgeJson.stdoutChars -eq 1026 -and $edgeJson.stdout -ceq ('a' * 1023) -and $edgeJson.outputTruncated) 'truncate-before-surrogate-pair'
+Assert ($edgeJson.stderrChars -eq 1024 -and $edgeJson.stderr.EndsWith([char]::ConvertFromUtf32(128512))) 'preserve-complete-surrogate-pair'
+Assert ((ConvertTo-BridgeScriptText "a`r`nb`rc`n`n") -ceq "a`nb`nc`n`n") 'normalize-crlf-and-cr-preserve-existing-final-lines'
+Assert ((ConvertTo-BridgeScriptText '') -ceq "`n") 'normalize-empty-input'
+$denied = $false
+try { [void](ConvertTo-BridgeScriptText ("abc"+[char]0)) } catch { $denied = $true }
+Assert $denied 'reject-nul-before-transport'
+$unicodePath = Join-Path $run '脚本 with spaces.sh'
+[IO.File]::WriteAllText($unicodePath, $literal.Replace("`n","`r`n"), [Text.UTF8Encoding]::new($true))
+Assert ((Read-BridgeScriptText -Path $unicodePath) -ceq $literal.Replace("`n","`r`n")) 'utf8-bom-and-non-ascii-file-name'
+$preview = Run-Script 'Show-BridgeInput.ps1' @('-ScriptPath',$unicodePath,'-IncludeText')
+$view = $preview.Out.Text | ConvertFrom-Json
+Assert ($preview.ExitCode -eq 0 -and -not $view.executed -and -not $view.networkTested -and $view.scriptText -ceq $literal -and
+    $view.lineCount -eq 1 -and $view.crlfCount -eq 1 -and -not $view.finalLFAdded -and
+    $view.utf8Bytes -eq [Text.Encoding]::UTF8.GetByteCount($literal)) 'offline-preview-literal-text'
+$countsOnly = Run-Script 'Show-BridgeInput.ps1' @('-ScriptPath',$unicodePath)
+Assert ($countsOnly.ExitCode -eq 0 -and ($countsOnly.Out.Text | ConvertFrom-Json).PSObject.Properties.Name -notcontains 'scriptText') 'omit-preview-body-by-default'
+$badText = Join-Path $run 'non-utf8.sh'
+[IO.File]::WriteAllBytes($badText, [byte[]](0xff,0xfe,65,0))
+$badPreview = Run-Script 'Show-BridgeInput.ps1' @('-ScriptPath',$badText)
+Assert ($badPreview.ExitCode -eq 2 -and ($badPreview.Out.Text | ConvertFrom-Json).outcome -eq 'local_error') 'require-utf8-script-bytes'
 $slow = Invoke-BridgeProcess $pwsh @('-NoProfile','-Command','Start-Sleep -Seconds 10') -TimeoutSeconds 1
 $unknown = ConvertTo-BridgeResult $slow 'exec' 'lab'
 Assert ($slow.TimedOut -and $unknown.outcome -eq 'unknown' -and -not $unknown.automaticRetry) 'deadline-yields-unknown-without-replay'
@@ -42,6 +65,8 @@ if ($IsWindows) {
     $acl=Get-Acl -LiteralPath $keyPath
     $sid=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
     $foreign=@($acl.Access | Where-Object { $_.IdentityReference.Translate([Security.Principal.SecurityIdentifier]).Value -ne $sid })
+    Assert ($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -eq $sid -and $acl.Access.Count -eq 1 -and
+        $acl.Access[0].AccessControlType -eq 'Allow' -and $acl.Access[0].FileSystemRights -eq 'FullControl') 'private-key-owner-has-full-access'
     Assert ($acl.AreAccessRulesProtected -and $foreign.Count -eq 0) 'private-key-ACL-restricted-to-creator'
 }
 $fp=Invoke-BridgeProcess (Resolve-BridgeTool ssh-keygen) @('-lf',"$keyPath.pub",'-E','sha256')

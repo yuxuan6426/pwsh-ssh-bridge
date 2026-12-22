@@ -47,6 +47,23 @@ class BuildTests(unittest.TestCase):
                 install(target)
             self.assertEqual(skill.read_text(), 'local edits')
 
+    def test_discovery_files_belong_to_workspace(self):
+        runtime = inventory()
+        workspace = inventory(workspace=True)
+        for path in ('agent.json', 'llms.txt', 'llms-full.txt', 'dev/reuse.py',
+                     'dev/Show-LocalExamples.ps1', 'docs/agent.md', 'docs/agent.en.md'):
+            self.assertIn(path, workspace)
+            self.assertNotIn(path, runtime)
+        self.assertIn('scripts/Show-BridgeInput.ps1', runtime)
+        self.assertEqual(len([p for p in runtime if p.endswith('.svg')]), 4)
+        self.assertEqual(set(runtime) - set(workspace), set())
+
+    def test_missing_readme_figure_rejected(self):
+        files = inventory()
+        del files['docs/reuse/cover-zh-light.svg']
+        with self.assertRaisesRegex(ValueError, 'Missing figure'):
+            validate(files)
+
     def test_broken_link_rejected(self):
         files = inventory()
         files['README.md'] += b'\n[missing](absent.md)\n'

@@ -2,6 +2,16 @@
 
 [English](verification.md)
 
+## 0.1.1 源码检查 · 2026-12-22 UTC
+
+Windows 上使用 PowerShell 7.7.0 和系统 OpenSSH 9.5p2，在隔离的临时目录通过 34 项本地检查。[输入预览](operations.zh-CN.md#本地预览脚本)和五个本地进程案例都没有连接远端。下方 Linux 记录属于原版本。
+
+- 生成临时密钥后回读所有者、访问列表继承状态和唯一的完全控制规则。仅处理[所有者和访问规则](https://learn.microsoft.com/en-us/dotnet/api/system.security.accesscontrol.accesscontrolsections?view=net-9.0)，不改动审计策略。
+- 核对 CRLF、独立 CR、末尾换行、UTF-8 BOM、非法编码、NUL、引号、空格和中文。在 1024 个代码单元的上限处，保留完整字符对，省略将被拆开的字符对。
+- 开发工作区的 `dev/Show-LocalExamples.ps1` 采集成功、失败、退出 255、超时和输出截断。任何一种都不会自动重试，实际结果另行确认。
+
+## 原版 Linux 验证
+
 验证日期：**2026-10-27**。这是单一环境的实测记录。
 Agent 从本机 Windows Codex 会话调用脚本，访问用户已经授权的 Linux 设备。
 
