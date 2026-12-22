@@ -1,0 +1,1 @@
+{"schemaVersion":1,"operation":"preview","outcome":"previewed","networkTested":false,"executed":false,"inputBytes":41,"crlfCount":1,"bareCRCount":0,"finalLFAdded":true,"lineCount":2,"utf8Bytes":41,"scriptText":"title='报告 01'\nprintf '%s\\n' \"$title\"\n"}

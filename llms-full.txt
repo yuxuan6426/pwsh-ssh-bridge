@@ -1,0 +1,63 @@
+# pwsh-ssh-bridge
+
+> Keep the assistant on Windows. PowerShell and OpenSSH carry approved tasks to Linux. Preview the script’s encoding and line endings locally and read the structured result before deciding what to verify.
+
+- [Repository](https://github.com/yuxuan6426/pwsh-ssh-bridge)
+- [中英文任务指南](https://yuxuan6426.github.io/pwsh-ssh-bridge/)
+- [English guide](https://yuxuan6426.github.io/pwsh-ssh-bridge/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/pwsh-ssh-bridge/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/pwsh-ssh-bridge/agent.json)
+- [Extended context](https://yuxuan6426.github.io/pwsh-ssh-bridge/llms-full.txt)
+
+在 Windows 保留你的开发助手，用 PowerShell 和 OpenSSH 把已授权的任务交给 Linux。先在本机看清脚本的换行与编码，再从结构化回执判断操作是否需要复核。
+
+Python 3.10+ · python dev/reuse.py list · python dev/reuse.py show preview
+只用公开样例和隔离目录。保留现有配置，不读取凭据、不发起连接、不重放操作。 Use public samples and temporary folders. Preserve configuration. Leave credentials untouched and avoid any connection or replay.
+
+## preview · 本地预览两行脚本 / Preview a two-line sample
+
+[scripts/Show-BridgeInput.ps1](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/scripts/Show-BridgeInput.ps1#L23)
+python dev/reuse.py show preview
+预览与执行使用同一段脚本文本处理逻辑。 Preview and execution share the same script normalization.
+41 字节输入，41 字节输出，两个 LF。networkTested 和 executed 均为 false。 41 bytes in and out, two LF characters. Both networkTested and executed are false.
+
+## encoding · 判断换行与编码 / Check encoding and line endings
+
+[scripts/Bridge.Common.psm1](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/scripts/Bridge.Common.psm1#L50)
+python dev/reuse.py show encoding
+脚本文件只接受严格 UTF-8，移除可选 BOM 后再处理换行。 Script files use strict UTF-8. A leading UTF-8 BOM is removed before newline handling.
+说明归一化只用于脚本，文件传输另有路径。 Describe the script normalization and the separate path for file transfer.
+
+## outcome · 辨认未确定的结果 / Identify an uncertain result
+
+[scripts/Bridge.Common.psm1](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/scripts/Bridge.Common.psm1#L154)
+python dev/reuse.py show outcome
+超时与退出码 255 都会返回 unknown。 Both timeout and exit code 255 produce unknown.
+两者都没有自动重试。timedOut 区分两种来源，实际结果需另行确认。 Neither retries. timedOut separates the causes. Verify the actual outcome independently.
+
+## cutoff · 在截断点保留完整字符 / Preserve Unicode at the cap
+
+[scripts/Bridge.Common.psm1](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/scripts/Bridge.Common.psm1#L105)
+python dev/reuse.py show cutoff
+两个输出流分别计数。上限落在字符对中间时，只保留完整前缀。 Each stream is counted independently. At a split pair, only a complete prefix is kept.
+指出计数单位和 outputTruncated 的含义。 Identify the counting unit and explain outputTruncated.
+
+## scope · 区分本地和 Linux 验证 / Separate local and live evidence
+
+[references/verification.md](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/references/verification.md#L5)
+python dev/reuse.py show scope
+当前版本核对本机行为，历史记录另有实际 Linux 测试。 The source version has local checks. Earlier Linux tests have their own scope.
+不要把原版本的远端记录算作本次重测。 Attribute live evidence to its original version.
+
+## package · 从源码核对交付范围 / Check package contents
+
+[dev/build.py](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/dev/build.py#L20)
+python dev/reuse.py show package
+运行包包含脚本和说明，开发包增加测试、离线检索和工作区材料。 The runtime contains helpers and guides. The workspace adds tests and offline discovery.
+两份清单通过。预览在运行包，采集案例和检索命令在开发包。 Both inventories pass. The runtime includes preview. Collection and lookup are workspace-only.
+
+五组结果来自 Windows 上的本地 PowerShell 7.7.0 子进程。示例别名只用来标记回执。入口和两种语言的说明都在源码仓。 Five examples came from local PowerShell 7.7.0 processes on Windows. The demo alias labels the results. The source checkout contains the skill and both languages.
+
+离线预览只核对文本，无法断定语法、授权、远端是否执行或业务结果。旧版 Linux 测试另有记录。 The local preview checks text only. Verify syntax, permissions, remote execution and outcomes separately. Historical Linux checks are documented for the earlier version.
+
+代码和文档采用 MIT 许可。OpenSSH、PowerShell 和引用资料沿用各自许可。 MIT for this project. OpenSSH, PowerShell and referenced projects retain their licenses.

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ok",
+    "result": {
+      "schemaVersion": 1,
+      "operation": "exec",
+      "targetAlias": "demo-local",
+      "outcome": "completed",
+      "transportExitCode": 0,
+      "timedOut": false,
+      "elapsedMs": 514,
+      "stdout": "report 01\r\n",
+      "stderr": "",
+      "stdoutChars": 11,
+      "stderrChars": 0,
+      "outputTruncated": false,
+      "automaticRetry": false
+    }
+  },
+  {
+    "id": "failure",
+    "result": {
+      "schemaVersion": 1,
+      "operation": "exec",
+      "targetAlias": "demo-local",
+      "outcome": "failed",
+      "transportExitCode": 7,
+      "timedOut": false,
+      "elapsedMs": 530,
+      "stdout": "",
+      "stderr": "missing example input\r\n",
+      "stdoutChars": 0,
+      "stderrChars": 23,
+      "outputTruncated": false,
+      "automaticRetry": false
+    }
+  },
+  {
+    "id": "unknown",
+    "result": {
+      "schemaVersion": 1,
+      "operation": "exec",
+      "targetAlias": "demo-local",
+      "outcome": "unknown",
+      "transportExitCode": 255,
+      "timedOut": false,
+      "elapsedMs": 509,
+      "stdout": "",
+      "stderr": "",
+      "stdoutChars": 0,
+      "stderrChars": 0,
+      "outputTruncated": false,
+      "automaticRetry": false
+    }
+  },
+  {
+    "id": "timeout",
+    "result": {
+      "schemaVersion": 1,
+      "operation": "exec",
+      "targetAlias": "demo-local",
+      "outcome": "unknown",
+      "transportExitCode": -1,
+      "timedOut": true,
+      "elapsedMs": 1055,
+      "stdout": "",
+      "stderr": "",
+      "stdoutChars": 0,
+      "stderrChars": 0,
+      "outputTruncated": false,
+      "automaticRetry": false
+    }
+  },
+  {
+    "id": "long",
+    "result": {
+      "schemaVersion": 1,
+      "operation": "exec",
+      "targetAlias": "demo-local",
+      "outcome": "completed",
+      "transportExitCode": 0,
+      "timedOut": false,
+      "elapsedMs": 513,
+      "stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stderr": "",
+      "stdoutChars": 1026,
+      "stderrChars": 0,
+      "outputTruncated": true,
+      "automaticRetry": false
+    }
+  }
+]
