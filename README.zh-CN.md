@@ -1,124 +1,100 @@
-# PowerShell SSH Bridge
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/cover-zh-light.svg" />
+    <img alt="PowerShell SSH Bridge — 从 Windows 本地助手经 PowerShell 7 与 OpenSSH 安全交接 Linux 任务" src="docs/assets/cover-zh-light.svg" width="100%" />
+  </picture>
+</p>
 
-[English](README.md) · [产品与用法](https://yuxuan6426.github.io/pwsh-ssh-bridge/) · [检索与复用](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/docs/agent.md) · [Agent](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/AGENTS.md)
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="https://yuxuan6426.github.io/pwsh-ssh-bridge/">在线编码预检与回执台</a> · <a href="SKILL.md">技能入口 (SKILL.md)</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi">生生 · Eve of RSI (ASC 2.0 v2.2)</a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
-  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="预览脚本，读懂执行结果 · UTF-8   /   CRLF → LF   /   41 B">
-</picture>
+<p align="center">
+  <img alt="Windows -> Linux" src="https://img.shields.io/badge/Bridge-Windows%20PS7%20%E2%86%92%20OpenSSH%20%E2%86%92%20Linux-C2410C?style=flat-square" />
+  <img alt="UTF-8 Stdin" src="https://img.shields.io/badge/Encoding-UTF--8%20%C2%B7%20CRLF%E2%86%92LF-1E3A5F?style=flat-square" />
+  <img alt="Python Stdlib" src="https://img.shields.io/badge/Build-Python%203.10%2B%20Stdlib-0F172A?style=flat-square" />
+  <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" />
+</p>
 
-## 让本地助手可靠地交接 Linux 任务
+---
 
-在 Windows 保留你的开发助手，用 PowerShell 和 OpenSSH 把已授权的任务交给 Linux。先在本机看清脚本的换行与编码，再从结构化回执判断操作是否需要复核。
+> **「把开发助手与凭据留在 Windows，经 PowerShell 7 与标准 OpenSSH 把已授权任务可靠交给 Linux。」**
+>
+> **跨 Windows → Linux 遥控执行命令，最容易在多层引号转义、UTF-8 中文乱码、CRLF 换行和网络超时后“不知道到底跑没跑成”这四件事上翻车。**
 
-**先在本机试一次**　[预览两行中文脚本](https://yuxuan6426.github.io/pwsh-ssh-bridge/#input)或[对读五种回执](https://yuxuan6426.github.io/pwsh-ssh-bridge/#outcomes)。以下离线示例使用 0.1.1 源码，不需要服务器、SSH 配置或密钥。原有 v0.1.0 Release 尚未包含预览工具。
+**PowerShell SSH Bridge（`pwsh-ssh-bridge`）** 无需在远端服务器常驻任何代理：发送前先在本机用 `Show-BridgeInput.ps1` 预检编码与换行，通过 `stdin` 传递脚本避免引号破坏，并返回有大小限制的 5 类结构化回执，明确区分成功、非零退出、超时与结果不确定。
 
-```powershell
-pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
-```
+## 为什么要用它？你能直接获得的 4 个好处
 
-命令只预览发送前的文本。对照输出里的中文标题和引号，再看[输入与回执说明](references/operations.zh-CN.md#本地预览脚本)。
+- **1. Windows 引号与 CRLF 把远端 Bash 搞崩 → 发送前本地 UTF-8 预检**
+  通过标准输入传递远端脚本，自动规范 `CRLF → LF` 并保真中文与引号（离线样例 `41 B` 零联网可验）。
+- **2. 超时或断线后分不清命令有没有生效 → 5 类显式结构化回执**
+  有界输出明确标出超时与结果不确定，避免盲目重跑破坏状态。
+- **3. 担心在生产服务器装重型 Agent 或传私钥 → 零远端常驻、凭据留本机**
+  仅依赖标准 Windows OpenSSH 与 Linux `sshd`，可选本地回环 `-L` 隧道，凭据与权限审批全留 Windows 本机。
+- **4. 换机器安装难验证来源完整性 → 独立发布 ZIP + SHA256SUMS**
+  纯 Python 3.10+ 标准库构建与安装器，支持从源码或 [Releases](https://github.com/yuxuan6426/pwsh-ssh-bridge/releases) 核验安装至 `$HOME/.agents/skills`。
 
-<details><summary>在源码工作区交给 Agent 复核</summary>
-
-> 使用 https://github.com/yuxuan6426/pwsh-ssh-bridge 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `python dev/reuse.py show preview`。只运行内置的离线预览。核对首行末尾、最后一行和中文，解释两个字节数为什么一样。附上命令、源文件和行号，标明未核实项。只用公开样例和隔离目录。保留现有配置，不读取凭据、不发起连接、不重放操作。
-
-本地检索仅需 Python 3.10+，无需联网。
-
-```sh
-python dev/reuse.py list
-python dev/reuse.py show preview
-pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
-```
-
-41 字节输入，41 字节输出，两个 LF。networkTested 和 executed 均为 false。 [查看源文件](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/scripts/Show-BridgeInput.ps1#L23)
-
-[agent.json](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/agent.json) · [llms.txt](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/llms.txt) · [llms-full.txt](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/llms-full.txt) · [任务与验证](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/docs/agent.md)
-
-</details>
-
-## 任务在哪里执行
+## AI-Native 一键接入（复制给任意 Coding Agent）
 
 ```text
-本机 Codex 会话 → PowerShell 7 → OpenSSH → Linux sshd → 已获授权的命令
+请使用 https://github.com/yuxuan6426/pwsh-ssh-bridge 的本地副本完成离线编码预览复核或接入我的 Linux 连接。
+
+【参考来源】
+- 仓库主页：https://github.com/yuxuan6426/pwsh-ssh-bridge
+- 代理约定：https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/AGENTS.md
+- 技能入口：https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/SKILL.md
+- 中文使用指引：https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/references/guide.zh-CN.md
+
+【执行步骤】
+1. 克隆仓库并阅读 AGENTS.md（保留现有配置，不读取凭据、不发起未授权连接）。
+2. 先运行离线编码预检（无需服务器或密钥）：
+   python dev/reuse.py show preview
+   pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
+3. 核对首行换行、最后一行与中文内容，解释为何输入输出均为 41 字节（两个 LF，networkTested 与 executed 均为 false）。
+4. 如需正式安装至宿主目录，运行 python dev/install.py --destination "$HOME/.agents/skills/pwsh-ssh-bridge"（确保目标为新目录，避免同名重复安装）。
 ```
 
-远端需要 SSH 服务和 shell；agent harness 及其登录留在本机。
-用户可用已经连接的 VS Code SSH 终端、普通 SSH 终端或云服务商可信控制台完成首次配置。
+## 它是怎么运转的？（编码预检、STDIN 传输与回执闭环）
 
-## 支持与验证范围
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/workflow-zh-light.svg" />
+    <img alt="从本地 UTF-8 与换行预检、独立核验主机指纹、OpenSSH stdin 传输到 5 类结构化回执核验闭环" src="docs/assets/workflow-zh-light.svg" width="92%" />
+  </picture>
+</p>
 
-验证目标为 **Windows 上的 Codex → PowerShell 7 → Windows OpenSSH → Linux**。
-指引按实际能力编写，便于其他 harness 适配；新增 harness 或平台需分别验证终端工具、
-权限机制、参数传递和运行行为。具体实测状态见[验证记录](references/verification.zh-CN.md)。
+1. **观察并预检本机输入**：核对当前账户、PowerShell 7.2+ 与 OpenSSH，必要时先用 [在线编码预检台](https://yuxuan6426.github.io/pwsh-ssh-bridge/) 或 `Show-BridgeInput.ps1` 核对字节。
+2. **独立核验并按需建连**：通过可信渠道确认远端主机指纹，用 `stdin` 传递脚本文本并仅在需要时建立本地回环 `-L` 隧道（[双端配置](references/setup.zh-CN.md) · [操作指南](references/operations.zh-CN.md)）。
+3. **读懂五类结构化结果**：每次远端调用返回有界结构化结果，遇到超时或不确定状态转入人工核查（[故障诊断](references/troubleshooting.zh-CN.md)）。
 
-这里的“Bridge”表示本地 agent 调用 SSH。可选转发脚本会建立真正的 SSH `-L` 隧道。
-SSH 仍需要用户有权使用且能够到达目标的网络路径，例如内网、公网映射或另行配置的接入路径。
-
-## 安装到 Codex
-
-从 [Releases](https://github.com/yuxuan6426/pwsh-ssh-bridge/releases) 下载 `*-skill.zip`
-和 `SHA256SUMS`。用 `Get-FileHash -Algorithm SHA256` 对照 ZIP 校验值，解压到新目录并
-检查内容。包内的 `pwsh-ssh-bridge` 文件夹可复制到宿主报告的用户技能目录，例如
-`$HOME/.agents/skills`。替换前保留已有安装与本地修改，并避免出现同名重复技能。
-
-从已审查的源码目录安装时，使用 Python 3.10+：
+## 3 分钟亲自上手
 
 ```powershell
+git clone https://github.com/yuxuan6426/pwsh-ssh-bridge.git
+cd pwsh-ssh-bridge
+
+# 1. 零网络离线预检脚本编码与换行（41 字节，双 LF）
+pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText
+
+# 2. 源码自检与单元测试（Python 3.10+ 仅标准库）
+python dev/build.py --check
+python -m unittest discover -s dev -p 'test_*.py' -v
+
+# 3. 安装至新目标技能目录
 python dev/install.py --destination "$HOME/.agents/skills/pwsh-ssh-bridge"
 ```
 
-安装器要求目标目录尚不存在，只复制运行文件。升级和其他宿主目录的处理见开发指南。
+## 文档导航
 
-随后对 Codex 说：
+- **[SKILL.md](SKILL.md)** · **[references/guide.zh-CN.md](references/guide.zh-CN.md)** — 技能入口与中文完整使用指引
+- **[references/setup.zh-CN.md](references/setup.zh-CN.md)** · **[references/operations.zh-CN.md](references/operations.zh-CN.md)** · **[references/troubleshooting.zh-CN.md](references/troubleshooting.zh-CN.md)** — 双端配置、日常操作与排障
+- **[references/verification.zh-CN.md](references/verification.zh-CN.md)** · **[references/case-study.zh-CN.md](references/case-study.zh-CN.md)** · **[references/research.zh-CN.md](references/research.zh-CN.md)** — 验证记录、脱敏实战案例与研究来源
+- **[docs/development.zh-CN.md](docs/development.zh-CN.md)** · **[agent.json](agent.json)** · **[llms.txt](llms.txt)** — 开发构建指南与 Agent 机器索引
+- **发布包与生态**：[GitHub Releases](https://github.com/yuxuan6426/pwsh-ssh-bridge/releases) · **[生生 · Eve of RSI (ASC 2.0 v2.2)](https://github.com/yuxuan6426/eve-of-rsi)**
 
-> 使用 $pwsh-ssh-bridge 连接我的 Linux。先检查本机环境，复用已经获准使用的连接信息，
-> 每一步告诉我是在本机还是 Linux 的哪个终端操作。
+## 开源协议
 
-Codex 会自动发现技能；未出现时重启。已有环境可能使用不同技能目录，以宿主实际报告为准，
-避免同名重复安装。参见[官方技能文档](https://developers.openai.com/codex/skills)。
-
-## 从哪里开始
-
-1. Agent 阅读 [SKILL.md](SKILL.md)，中文完整入口见[使用指引](references/guide.zh-CN.md)。
-2. 首次连接：按[双端配置](references/setup.zh-CN.md)选择已有终端和接入路径。
-3. 已经连通：阅读[操作指南](references/operations.zh-CN.md)。
-4. 某一步失败：查[故障诊断](references/troubleshooting.zh-CN.md)。
-5. 理解原理：阅读[脱敏实战案例](references/case-study.zh-CN.md)与[研究及来源](references/research.zh-CN.md)。
-
-所有主要文档均提供完整中英文版本。
-
-## 设计要点
-
-- 先观察环境，明确当前执行账户和实际使用的工具。
-- 通过独立可信渠道核验服务器身份。
-- 使用标准输入传递远端脚本，减少多层 shell 引号和编码问题。
-- 返回有大小限制的结构化结果，明确标识超时和结果不确定。
-- 将凭据保留在本机，使用 harness 提供的权限申请机制。
-- 按需重新连接，并逐项验证操作结果。
-
-脚本保持小而明确；账户选择、目标范围、服务变更与授权由用户任务决定。
-本地转发绑定回环地址。文件传输要求显式覆盖参数，建议以唯一临时文件作为接收目标。
-
-## 完整开发工作区
-
-克隆仓库或从 Releases 下载对应版本的 `*-workspace.zip`。默认分支包含全部运行源码、测试、
-双语指南、Agent 接手说明、构建工具与 CI。Agent 可以在这个目录完成修改、验证、重新打包和本地部署。
-
-```sh
-git clone https://github.com/yuxuan6426/pwsh-ssh-bridge.git
-cd pwsh-ssh-bridge
-python dev/build.py --check
-python -m unittest discover -s dev -p 'test_*.py' -v
-python dev/build.py
-```
-
-Python 3.10+ 仅使用标准库。运行行为测试需要 PowerShell 7.2+ 和 OpenSSH。
-两种 ZIP 与 SHA256 清单生成在 `dist/`。
-完整流程见[开发指南](https://github.com/yuxuan6426/pwsh-ssh-bridge/blob/main/docs/development.zh-CN.md)，
-包括源码地图、测试、安装、发布和 Agent 接手。只有运行包的安装环境，可以在用户要求二次开发时
-取得对应版本的工作区。
-
-## 许可证
-
-[MIT](LICENSE)。外部项目用于研究设计取舍，本仓库代码和文档独立编写；引用项目保留各自许可证。
+基于 **[MIT License](LICENSE)** 开源。

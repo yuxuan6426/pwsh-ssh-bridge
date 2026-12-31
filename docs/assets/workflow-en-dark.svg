@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" role="img" aria-label="Preview Script Encoding, Transport Over OpenSSH Stdin, and Verify Results">
+  <defs>
+    <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#162033" stroke-width="1" />
+    </pattern>
+    <marker id="arrow-sig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#F97316" />
+    </marker>
+  </defs>
+  <rect width="1080" height="420" fill="#0B1120" />
+  <rect width="1080" height="420" fill="url(#swiss-grid)" />
+  <rect x="16" y="16" width="1048" height="388" fill="none" stroke="#E2E8F0" stroke-width="1.6" />
+
+  <rect x="41" y="36" width="10" height="10" fill="#F97316" />
+  <text x="59" y="46" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.0" fill="#F97316">FIG. 01 // LOCAL PREVIEW, STDIN TRANSPORT &amp; STRUCTURED OUTCOMES</text>
+  <text x="1039" y="46" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.8" fill="#94A3B8">ZERO REMOTE AGENT · UTF-8 SAFE · 5 EXPLICIT OUTCOME STATES</text>
+  <text x="41" y="80" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="21.5" font-weight="700" fill="#F8FAFC">Preview Script Encoding, Transport Over OpenSSH Stdin, and Verify Results</text>
+
+  <rect x="41" y="104" width="224" height="212" fill="#0F1B2E" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect x="41" y="104" width="224" height="32" fill="#E2E8F0" />
+  <text x="53" y="125" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0B1120">01 // PREVIEW</text>
+  <text x="55" y="170" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="13.8" font-weight="600" fill="#F8FAFC">Check UTF-8 &amp; line ends</text>
+  <text x="55" y="198" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="12.6" fill="#CBD5E1">41B in/out, zero network</text>
+  <line x1="55" y1="234" x2="251" y2="234" stroke="#334155" stroke-width="1" />
+  <rect x="55" y="248" width="196" height="50" fill="#0B1120" stroke="#334155" stroke-width="1" />
+  <text x="63" y="278" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.2" fill="#38BDF8">Show-BridgeInput.ps1</text>
+  <rect x="299" y="104" width="224" height="212" fill="#2A1508" stroke="#F97316" stroke-width="2.2" />
+  <rect x="299" y="104" width="224" height="32" fill="#F97316" />
+  <text x="311" y="125" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">02 // VERIFY</text>
+  <text x="313" y="170" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="13.8" font-weight="600" fill="#F8FAFC">Confirm SSH host key</text>
+  <text x="313" y="198" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="12.6" fill="#CBD5E1">PS 7 -&gt; Windows OpenSSH</text>
+  <line x1="313" y1="234" x2="509" y2="234" stroke="#334155" stroke-width="1" />
+  <rect x="313" y="248" width="196" height="50" fill="#0B1120" stroke="#334155" stroke-width="1" />
+  <text x="321" y="278" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.2" fill="#38BDF8">references/setup.md</text>
+  <g stroke="#F97316" stroke-width="2.6" fill="none" stroke-linecap="square">
+    <path d="M 296 116 L 296 101 L 311 101" />
+    <path d="M 511 101 L 526 101 L 526 116" />
+    <path d="M 296 304 L 296 319 L 311 319" />
+    <path d="M 511 319 L 526 319 L 526 304" />
+  </g>
+  <rect x="557" y="104" width="224" height="212" fill="#0F1B2E" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect x="557" y="104" width="224" height="32" fill="#E2E8F0" />
+  <text x="569" y="125" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0B1120">03 // EXEC</text>
+  <text x="571" y="170" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="13.8" font-weight="600" fill="#F8FAFC">Pipe script over stdin</text>
+  <text x="571" y="198" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="12.6" fill="#CBD5E1">Avoid shell quote breaks</text>
+  <line x1="571" y1="234" x2="767" y2="234" stroke="#334155" stroke-width="1" />
+  <rect x="571" y="248" width="196" height="50" fill="#0B1120" stroke="#334155" stroke-width="1" />
+  <text x="579" y="278" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.2" fill="#38BDF8">references/operations.md</text>
+  <rect x="815" y="104" width="224" height="212" fill="#0F1B2E" stroke="#E2E8F0" stroke-width="1.5" />
+  <rect x="815" y="104" width="224" height="32" fill="#E2E8F0" />
+  <text x="827" y="125" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0B1120">04 // RECEIPT</text>
+  <text x="829" y="170" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="13.8" font-weight="600" fill="#F8FAFC">Read 5 bounded outcomes</text>
+  <text x="829" y="198" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="12.6" fill="#CBD5E1">Flag timeout or unknown</text>
+  <line x1="829" y1="234" x2="1025" y2="234" stroke="#334155" stroke-width="1" />
+  <rect x="829" y="248" width="196" height="50" fill="#0B1120" stroke="#334155" stroke-width="1" />
+  <text x="837" y="278" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.2" fill="#38BDF8">python dev/reuse.py</text>
+
+  <rect x="41" y="344" width="998" height="44" fill="#0F1B2E" stroke="#38BDF8" stroke-width="1.5" />
+  <rect x="41" y="344" width="132" height="44" fill="#38BDF8" />
+  <text x="107" y="371" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0B1120">GUARDRAIL</text>
+  <text x="189" y="371" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="13.2" fill="#F8FAFC">Offline preview touches zero servers · Credentials stay on Windows · Explicit overwrite flag for transfers</text>
+
+  <g stroke-linejoin="miter">
+    <line x1="269" y1="210" x2="294" y2="210" stroke="#F97316" stroke-width="2.2" marker-end="url(#arrow-sig)" />
+    <line x1="527" y1="210" x2="552" y2="210" stroke="#F97316" stroke-width="2.2" marker-end="url(#arrow-sig)" />
+    <line x1="785" y1="210" x2="810" y2="210" stroke="#F97316" stroke-width="2.2" marker-end="url(#arrow-sig)" />
+  </g>
+</svg>

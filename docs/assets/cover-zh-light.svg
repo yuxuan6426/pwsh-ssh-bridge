@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="pwsh-ssh-bridge · 稳健跨端 SSH 桥">
+  <defs>
+    <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" fill="#FFFFFF" />
+  <rect width="1200" height="320" fill="url(#swiss-grid)" />
+  <rect x="16" y="16" width="1168" height="288" fill="none" stroke="#0F172A" stroke-width="1.6" />
+
+  <rect x="44" y="34" width="10" height="10" fill="#C2410C" />
+  <text x="64" y="44" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1" fill="#C2410C">FIG. 00 // PWSH-SSH-BRIDGE · WINDOWS -&gt; LINUX AGENT SKILL</text>
+  <line x1="44" y1="58" x2="860" y2="58" stroke="#CBD5E1" stroke-width="1" />
+
+  <rect x="884" y="28" width="272" height="82" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+  <line x1="884" y1="28" x2="884" y2="110" stroke="#C2410C" stroke-width="3" />
+  <text x="900" y="48" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.8" font-weight="700" fill="#475569">BRIDGE</text><text x="976" y="48" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.8" fill="#0F172A">PS 7.2+ -&gt; OpenSSH</text>
+  <text x="900" y="70" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.8" font-weight="700" fill="#475569">STDIN</text><text x="976" y="70" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.8" fill="#0F172A">UTF-8 · CRLF -&gt; LF</text>
+  <text x="900" y="92" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.8" font-weight="700" fill="#475569">LICENSE</text><text x="976" y="92" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.8" fill="#0F172A">MIT</text>
+
+  <text x="44" y="114" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="32" font-weight="700" fill="#0F172A">pwsh-ssh-bridge · 稳健跨端 SSH 桥</text>
+  <text x="44" y="150" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="15.5" fill="#334155">把开发助手留在 Windows，经 PowerShell 7 与 OpenSSH 安全交接 Linux 任务并读懂结构化回执</text>
+  <text x="44" y="176" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12" fill="#475569">pwsh -NoProfile -File ./scripts/Show-BridgeInput.ps1 -IncludeText</text>
+
+  <rect x="44" y="198" width="352" height="86" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4" />
+  <rect x="56" y="210" width="72" height="20" fill="#0F172A" />
+  <text x="92" y="224" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">01 STDIN</text>
+  <text x="138" y="225" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">发送前本地预检编码换行</text>
+  <text x="58" y="258" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="12.8" fill="#334155">stdin 传脚保 UTF-8 中文引号，自动 CRLF→LF</text>
+  <rect x="424" y="198" width="352" height="86" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.0" />
+  <rect x="436" y="210" width="72" height="20" fill="#C2410C" />
+  <text x="472" y="224" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">02 BOUND</text>
+  <text x="518" y="225" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">五种结构化远端回执</text>
+  <text x="438" y="258" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="12.8" fill="#334155">有界返回明确区分成功、超时与结果不确定</text>
+  <g stroke="#C2410C" stroke-width="2.6" fill="none" stroke-linecap="square">
+    <path d="M 421 209 L 421 195 L 435 195" />
+    <path d="M 765 195 L 779 195 L 779 209" />
+    <path d="M 421 273 L 421 287 L 435 287" />
+    <path d="M 765 287 L 779 287 L 779 273" />
+  </g>
+  <rect x="804" y="198" width="352" height="86" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4" />
+  <rect x="816" y="210" width="72" height="20" fill="#0F172A" />
+  <text x="852" y="224" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">03 LOCAL</text>
+  <text x="898" y="225" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">零远端常驻、凭据留本机</text>
+  <text x="818" y="258" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif" font-size="12.8" fill="#334155">仅依赖标准 OpenSSH 与回环 -L 隧道按需连接</text>
+</svg>
